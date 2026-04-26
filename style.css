@@ -1,0 +1,463 @@
+/* =============================================
+   RAJ TEA CAFE — style.css
+   Aesthetic: Warm Indian chai culture — earthy 
+   terracotta, saffron gold, deep espresso brown
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap');
+
+/* ---------- CSS Variables ---------- */
+:root {
+  --brown:      #3b1f0e;
+  --espresso:   #5c3317;
+  --terracotta: #c1521a;
+  --saffron:    #e8a020;
+  --cream:      #fdf6ec;
+  --light:      #fff9f2;
+  --muted:      #7a5c44;
+  --card-bg:    #ffffff;
+  --shadow:     0 6px 30px rgba(59,31,14,0.12);
+  --radius:     14px;
+  --transition: 0.3s ease;
+}
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Lato', sans-serif;
+  background-color: var(--cream);
+  color: var(--brown);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 60px;
+  background: var(--brown);
+  box-shadow: 0 3px 18px rgba(0,0,0,0.25);
+}
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: #e8a020;
+    font-style: italic;
+    letter-spacing: 0.04em;
+}
+
+.navbar img {
+  border-radius: 50%;
+  border: 3px solid var(--saffron);
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 36px;
+}
+
+.nav-menu a {
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cream);
+  position: relative;
+  transition: color var(--transition);
+}
+
+.nav-menu a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: var(--saffron);
+  transition: width var(--transition);
+}
+
+.nav-menu a:hover {
+  color: var(--saffron);
+}
+
+.nav-menu a:hover::after {
+  width: 100%;
+}
+
+/* ---------- Hero / Home ---------- */
+.home {
+  min-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 40px;
+  background:
+    linear-gradient(160deg, rgba(59,31,14,0.72) 0%, rgba(193,82,26,0.55) 100%),
+    url('chai.jpeg') center/cover no-repeat;
+  color: var(--cream);
+  position: relative;
+}
+
+.home::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 70%, rgba(232,160,32,0.18) 0%, transparent 70%);
+}
+
+.home h1 {
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-style: italic;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  margin-bottom: 24px;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.35);
+  position: relative;
+}
+
+.home p {
+  max-width: 560px;
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: rgba(253,246,236,0.9);
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.home a {
+  display: inline-block;
+  padding: 15px 42px;
+  background: var(--saffron);
+  color: var(--brown);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 50px;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  box-shadow: 0 4px 20px rgba(232,160,32,0.45);
+  position: relative;
+}
+
+.home a:hover {
+  background: var(--terracotta);
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(193,82,26,0.45);
+}
+
+/* ---------- About Us ---------- */
+.aboutus {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  padding: 100px 80px;
+  background: var(--light);
+}
+
+.aboutus img {
+  width: 45%;
+  max-width: 480px;
+  border-radius: var(--radius);
+  object-fit: cover;
+  box-shadow: var(--shadow);
+  flex-shrink: 0;
+  aspect-ratio: 4/3;
+}
+
+.about-text h1 {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  color: var(--terracotta);
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.about-text p {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 520px;
+}
+
+/* ---------- What We Offer ---------- */
+.offer {
+  padding: 100px 60px;
+  background: var(--cream);
+  text-align: center;
+}
+
+.offer > h1 {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  color: var(--brown);
+  margin-bottom: 16px;
+}
+
+.offer > p {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 640px;
+  margin: 0 auto 60px;
+}
+
+.offer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 32px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 36px 28px;
+  box-shadow: var(--shadow);
+  transition: transform var(--transition), box-shadow var(--transition);
+  border-top: 4px solid var(--saffron);
+  text-align: center;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 40px rgba(59,31,14,0.16);
+}
+
+.card h2 {
+  font-size: 1.4rem;
+  color: var(--espresso);
+  margin-bottom: 18px;
+}
+
+.card img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  margin: 0 auto 20px;
+}
+
+.card p {
+  font-size: 0.93rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ---------- Our Products / Menu ---------- */
+.ourproducts {
+  padding: 100px 60px;
+  background: var(--espresso);
+  text-align: center;
+}
+
+.ourproducts h1 {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  color: var(--saffron);
+  margin-bottom: 50px;
+}
+
+.product-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  max-width: 900px;
+  margin: 0 auto 50px;
+}
+
+.menu-box {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(232,160,32,0.3);
+  border-radius: var(--radius);
+  padding: 36px 44px;
+  min-width: 240px;
+  flex: 1;
+}
+
+.menu-box ul {
+  list-style: none;
+}
+
+.menu-box ul li {
+  color: var(--cream);
+  font-size: 1rem;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  letter-spacing: 0.02em;
+}
+
+.menu-box ul li:last-child {
+  border-bottom: none;
+}
+
+/* Style the price part */
+.menu-box ul li::after {
+  /* Prices are inline — kept as-is from HTML */
+}
+
+.btn {
+  display: inline-block;
+  padding: 16px 48px;
+  background: var(--saffron);
+  color: var(--brown);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 50px;
+  transition: background var(--transition), transform var(--transition);
+  box-shadow: 0 4px 18px rgba(232,160,32,0.4);
+}
+
+.btn:hover {
+  background: var(--terracotta);
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+/* ---------- Contact / Visit Us ---------- */
+#contactus {
+  padding: 100px 80px;
+  background: var(--light);
+  text-align: center;
+}
+
+#contactus h2 {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  color: var(--terracotta);
+  margin-bottom: 18px;
+}
+
+#contactus > p:first-of-type {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 560px;
+  margin: 0 auto 40px;
+}
+
+#contactus p {
+  font-size: 1rem;
+  color: var(--espresso);
+  margin-bottom: 10px;
+}
+
+#contactus p strong {
+  color: var(--terracotta);
+  font-weight: 700;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  background: var(--brown);
+  color: rgba(253,246,236,0.65);
+  text-align: center;
+  padding: 28px 20px;
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .navbar {
+    padding: 14px 28px;
+  }
+
+  .nav-menu {
+    gap: 20px;
+  }
+
+  .aboutus {
+    flex-direction: column;
+    padding: 70px 36px;
+  }
+
+  .aboutus img {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .offer {
+    padding: 70px 30px;
+  }
+
+  .ourproducts {
+    padding: 70px 30px;
+  }
+
+  .product-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .menu-box {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  #contactus {
+    padding: 70px 36px;
+  }
+}
+
+@media (max-width: 560px) {
+  .navbar {
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px 20px;
+  }
+
+  .nav-menu {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .home {
+    padding: 60px 24px;
+  }
+
+  .offer-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
